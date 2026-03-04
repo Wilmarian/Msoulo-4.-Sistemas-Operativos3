@@ -1,0 +1,30 @@
+Practica 1: Syncronizacion de carpetas con Rsync (1Pts)
+
+
+ssh marian@192.168.157.145
+mkdir -p ~/sync_practica
+cd ~/sync_practica
+touch archivo{1..100}.txt
+ls | wc -l
+ssh wilma@192.168.157.146
+exit
+rsync -avz ~/sync_practica/ wilma@192.168.157.146:/home/wilma/sync_practica/
+ssh wilma@192.168.157.146
+cd ~/sync_practica
+ls | wc -l
+nano ~/script_sync_vm2.sh
+#!/bin/bash
+rsync -avz ~/sync_practica/ marian@192.168.157.145:/home/marian/sync_practica/
+chmod +x ~/script_sync_vm2.sh
+nano ~/script_sync_vm1.sh
+#!/bin/bash
+rsync -avz ~/sync_practica/ wilma@192.168.157.146:/home/wilma/sync_practica/
+chmod +x ~/script_sync_vm1.sh
+crontab -e
+* * * * * /home/marian/script_sync_vm1.sh
+crontab -e
+* * * * * /home/wilma/script_sync_vm2.sh
+cd ~/sync_practica
+touch prueba_vm1.txt
+cd ~/sync_practica
+ls
